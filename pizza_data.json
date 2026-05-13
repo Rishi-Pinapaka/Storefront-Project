@@ -4,6 +4,8 @@
     "Pepperoni Pizza": 5,
     "Cash": 10
   },
-  "cheese_revenue": 0,
-  "pepperoni_revenue": 0
+  "revenue": {
+    "cheese_revenue": 0,
+    "pepperoni_revenue": 0
+  }
 }
