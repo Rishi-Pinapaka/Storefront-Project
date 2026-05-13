@@ -1,9 +1,36 @@
+import json
+import os
+
+DATA_FILE = "pizza_data.json"
+
+DEFAULT_DATA = {
+    "Cheese Pizza": 5,
+    "Pepperoni Pizza": 5,
+    "Cash": 10
+}
+
+
+def load_data():
+    if os.path.exists(DATA_FILE):
+        try:
+            with open(DATA_FILE, "r") as f:
+                return json.load(f)
+        except (json.JSONDecodeError, ValueError):
+            print("[System] Error loading file, starting fresh.")
+            return DEFAULT_DATA.copy()
+    return DEFAULT_DATA.copy()
+
+
+def save_data(items):
+    with open(DATA_FILE, "w") as f:
+        json.dump(items, f, indent=2)
 
 
 #OOP for Revenue/Profit
 class Business:
     def __init__(self, start_cash):
         self.cash = start_cash
+
 
 # TRACKS REVENUE
 class FinancialTracker(Business):
@@ -29,9 +56,9 @@ class FinancialTracker(Business):
         print(f"Total Business Cash (Profit): ${self.cash}")
         print("------------------------------")
 
-def main_menu():
 
-    items = {"Cheese Pizza": 5, "Pepperoni Pizza": 5, "Cash": 10}
+def main_menu():
+    items = load_data()
     tracker = FinancialTracker(items["Cash"])
 
     while True:
@@ -60,7 +87,7 @@ def main_menu():
                         total_cost = (5*x) + (6*y)
                         tracker.record_expense(total_cost)
                         items["Cash"] = tracker.cash
-
+                        save_data(items)
                         print("Updated! Here is your new inventory!")
                         print(items)
                     except ValueError:
@@ -68,7 +95,7 @@ def main_menu():
 
                 # SELLING INVENTORY (Manual Owner Sale)
                 elif choice == "2":
-                     try:
+                    try:
                         x = int(input("How many Cheese? "))
                         y = int(input("How many Pepperoni? "))
                         items["Cheese Pizza"] -= x
@@ -76,7 +103,6 @@ def main_menu():
 
                         if items["Cheese Pizza"] < 0 or items["Pepperoni Pizza"] < 0:
                             print("Not enough pizza in stock to sell that many!")
-                            # Reset inventory if it went negative
                             items["Cheese Pizza"] += x
                             items["Pepperoni Pizza"] += y
                         else:
@@ -84,9 +110,10 @@ def main_menu():
                             tracker.record_sale("Cheese", 10*x)
                             tracker.record_sale("Pepperoni", 12*y)
                             items["Cash"] = tracker.cash
+                            save_data(items)
                             print("Updated! Here is your new inventory!")
                             print(items)
-                     except ValueError:
+                    except ValueError:
                         print("Bruh, not an integer. Restart!")
 
                 # DISPLAY INVENTORY
@@ -119,6 +146,7 @@ def main_menu():
                         total_cost = cheese_cost + salestax
                         tracker.record_sale("Cheese", cheese_cost)
                         items["Cash"] = tracker.cash
+                        save_data(items)
                         print(f"Purchase of Cheese Pizza for {total_cost} complete!")
                         print("---RECEIPT---")
                         print(f"Cheese Pizza (x{x}): {cheese_cost}")
@@ -142,6 +170,7 @@ def main_menu():
                         total_cost = pepperoni_cost + salestax
                         tracker.record_sale("Pepperoni", pepperoni_cost)
                         items["Cash"] = tracker.cash
+                        save_data(items)
                         print(f"Purchase of Pepperoni Pizza for {total_cost} complete!")
                         print("---RECEIPT---")
                         print(f"Pepperoni Pizza (x{y}): {pepperoni_cost}")
@@ -154,7 +183,6 @@ def main_menu():
                 except ValueError:
                     print("Sorry, not a valid number of pizzas!")
 
+
 if __name__ == "__main__":
     main_menu()
-
-
