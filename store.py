@@ -111,7 +111,7 @@ def main_menu():
                         total_cost = (5*x) + (6*y)
                         tracker.record_expense(total_cost)
                         items["Cash"] = tracker.cash
-
+                        save_data(items, tracker)
                         print("Updated! Here is your new inventory!")
                         print(items)
                     except ValueError:
@@ -135,6 +135,7 @@ def main_menu():
                             tracker.record_sale("Cheese", 10*x)
                             tracker.record_sale("Pepperoni", 12*y)
                             items["Cash"] = tracker.cash
+                            save_data(items, tracker)
                             print("Updated! Here is your new inventory!")
                             print(items)
                      except ValueError:
