@@ -27,10 +27,10 @@ class Business:
 
 # TRACKS REVENUE
 class FinancialTracker(Business):
-    def __init__(self, start_cash):
+    def __init__(self, start_cash, cheese_revenue=0, pepperoni_revenue=0):
         super().__init__(start_cash)
-        self.cheese_revenue = 0
-        self.pepperoni_revenue = 0
+        self.cheese_revenue = cheese_revenue
+        self.pepperoni_revenue = pepperoni_revenue
 
     def record_sale(self, pizza_type, amount):
         if pizza_type == "Cheese":

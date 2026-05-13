@@ -1,5 +1,9 @@
 {
-  "Cheese Pizza": 5,
-  "Pepperoni Pizza": 5,
-  "Cash": 10
+  "inventory": {
+    "Cheese Pizza": 5,
+    "Pepperoni Pizza": 5,
+    "Cash": 10
+  },
+  "cheese_revenue": 0,
+  "pepperoni_revenue": 0
 }
