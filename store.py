@@ -171,6 +171,7 @@ def main_menu():
                         total_cost = cheese_cost + salestax
                         tracker.record_sale("Cheese", cheese_cost)
                         items["Cash"] = tracker.cash
+                        save_data(items, tracker)
                         print(f"Purchase of Cheese Pizza for {total_cost} complete!")
                         print("---RECEIPT---")
                         print(f"Cheese Pizza (x{x}): {cheese_cost}")
@@ -194,6 +195,7 @@ def main_menu():
                         total_cost = pepperoni_cost + salestax
                         tracker.record_sale("Pepperoni", pepperoni_cost)
                         items["Cash"] = tracker.cash
+                        save_data(items, tracker)
                         print(f"Purchase of Pepperoni Pizza for {total_cost} complete!")
                         print("---RECEIPT---")
                         print(f"Pepperoni Pizza (x{y}): {pepperoni_cost}")
